@@ -33,7 +33,7 @@ Choose any unused port by changing `--port`. The browser workbench exports only 
 
 ## Controlled specification model
 
-The schema rejects unknown expression operations, inputs not declared by the specification, duplicate input keys, missing metadata, invalid numeric bounds, non-finite examples, and oversized or deeply nested structures. The runtime validates all submitted preview inputs before interpreting the expression tree and rejects division by zero, square roots of negative values, and non-finite results.
+The schema rejects unknown expression operations, inputs not declared by the specification, duplicate input keys, missing metadata, invalid numeric bounds, non-finite examples, and expression trees exceeding 512 nodes or the nesting limit. Division and power require exactly two operands. Missing, blank, non-numeric, and non-finite preview values are rejected rather than coerced into zero. The runtime validates all submitted preview inputs before interpreting the expression tree and rejects division by zero, square roots of negative values, and non-finite results.
 
 The displayed formula is explanatory text, not executable syntax. Review it, its units, input ranges, and stated use case before relying on a generated definition. This project does not provide engineering certification, safety analysis, standards compliance, measurements, persistence, user accounts, network access, or arbitrary utility generation.
 
@@ -54,7 +54,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://mini-tool-factory.onrender.com](https://mini-tool-factory.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://mini-tool-factory.onrender.com](https://mini-tool-factory.onrender.com). The hosted view serves only the bundled calculator templates directly; browser previews remain local and no private report files are read. The localhost server serves only the named regular HTML report.
 
 <!-- render-live-url:https://mini-tool-factory.onrender.com -->
 
